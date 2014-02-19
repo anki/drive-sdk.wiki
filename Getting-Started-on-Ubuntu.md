@@ -1,6 +1,7 @@
-These instructions assume you are using Ubuntu Desktop 12.04 (64-bit).  Other versions may work as well.
+These instructions have been tested for Ubuntu Desktop 12.04 (64-bit) and Ubuntu Desktop 13.10 (64-bit).  Other versions may work as well.
 
 ## Install dependencies
+From Ubuntu 12.04 (64-bit)
 ```bash
 $ sudo apt-get install cmake \
                        curl \
@@ -13,22 +14,54 @@ $ sudo apt-get install cmake \
                        libdbus-glib-1-dev \
                        libudev-dev
 ```
+From a fresh Ubuntu 13.10 (64-bit)
+```bash
+sudo apt-get install cmake \
+                       curl \
+                       git \
+                       cmake \
+                       bluez \
+                       build-essential \
+                       libdbus-1-dev \
+                       libglib2.0-dev \
+                       libgudev-1.0-0 \
+                       libgudev-1.0-0:i386 \
+                       libudev1 libudev1:i386 \
+                       udev \
+                       libudev-dev \
+                       libical-dev \
+                       libreadline6-dev libtinfo-dev 
+```
 ## Download and compile BlueZ
+Make an Anki folder for your dev needs :-)
 ```bash
 $ mkdir ~/anki && cd ~/anki
+```
+The next step is to compile BlueZ. One option is to "sudo apt-get source bluez". On Ubuntu 13.10, this gets the source code for BlueZ v4.1015 -- however this doesn't work because ANKI needs a later version of bluez. Version 5.13 has been tested with Ubuntu 12.04 and 5.14 has been tested with Ubuntu 13.10
+
+For Ubuntu 64-bit 12.04 (This should also work on 64-bit Ubuntu 13.10, but hasn't been explicitly checked):
+```bash
 $ curl https://www.kernel.org/pub/linux/bluetooth/bluez-5.13.tar.gz | tar -zxf -
 $ cd bluez-5.13
 $ ./configure --disable-systemd
 $ make
 ```
-
+For Ubuntu 13.10 (64-bit). This has been explicitly checked.
+```bash
+$ wget http://www.kernel.org/pub/linux/bluetooth/bluez-5.14.tar.xz
+$ tar -xvf bluez-5.14.tar.xz
+$ cd bluez-5.14
+$ ./configure --disable-systemd
+$ make
+```
 ## Fetch and compile Anki Drive SDK
 ```bash
 $ cd ~/anki
 $ git clone https://github.com/anki/drive-sdk.git
 $ cd drive-sdk
-$ mkdir -p build && cd build
-$ export BLUEZ_ROOT=~/anki/bluez-5.13
+$ mkdir build && cd build
+$ export BLUEZ_ROOT=~/anki/bluez-5.13  ## if you used BlueZ 5.13
+$ # export BLUEZ_ROOT=~/anki/bluez-5.14   ## if you used BlueZ 5.14
 $ cmake .. -DBUILD_EXAMPLES=ON
 $ make
 $ ./test/Test
