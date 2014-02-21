@@ -1,4 +1,4 @@
-These instructions assume you are using Ubuntu Desktop 12.04 (64-bit).  Other versions may work as well.
+These instructions assume you are using Ubuntu Desktop 12.04 (64-bit) or Ubuntu Desktop 13.10 (64-bit).  Other versions may work as well.
 
 ## Install dependencies
 ```bash
