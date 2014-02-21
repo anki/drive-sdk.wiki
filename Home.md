@@ -1,5 +1,5 @@
-Thanks for checking Anki Drive SDK. 
+Thanks for checking out the Anki Drive SDK!
 
-Use these instructions to get started on Linux:
+## QuickStart Guides
 
-[[Getting Started on Ubuntu|Getting-Started-on-Ubuntu]]
+- [[Getting Started on Ubuntu|Getting-Started-on-Ubuntu]]
