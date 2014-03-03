@@ -1,4 +1,4 @@
-These instructions assume you are using Ubuntu Desktop 12.10 (64-bit) or Ubuntu Desktop 13.10 (64-bit).  Other versions may work as well. Regardless of the Ubuntu version, our testing suggests that Bluetooth LE support works best with Linux kernel versions >= 3.5. 
+These instructions assume you are using Ubuntu Desktop 12.04 (64-bit) or Ubuntu Desktop 13.10 (64-bit).  Other versions may work as well. Regardless of the Ubuntu version, our testing suggests that Bluetooth LE support works best with Linux kernel versions >= 3.5. 
 
 ## Install dependencies
 ```bash
