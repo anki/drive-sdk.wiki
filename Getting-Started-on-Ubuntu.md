@@ -1,4 +1,4 @@
-These instructions assume you are using Ubuntu Desktop 12.04 (64-bit) or Ubuntu Desktop 13.10 (64-bit).  Other versions may work as well.
+These instructions assume you are using Ubuntu Desktop 12.10 (64-bit) or Ubuntu Desktop 13.10 (64-bit).  Other versions may work as well. Regardless of the Ubuntu version, our testing suggests that Bluetooth LE support works best with Linux kernel version >= 3.5. 
 
 ## Install dependencies
 ```bash
@@ -6,20 +6,8 @@ $ sudo apt-get install cmake \
                        curl \
                        git \
                        g++ \
-                       libbluetooth-dev \
                        libreadline-dev \
-                       libical-dev \
                        libglib2.0-dev \
-                       libdbus-glib-1-dev \
-                       libudev-dev
-```
-## Download and compile BlueZ
-```bash
-$ mkdir ~/anki && cd ~/anki
-$ curl https://www.kernel.org/pub/linux/bluetooth/bluez-5.13.tar.gz | tar -zxf -
-$ cd bluez-5.13
-$ ./configure --disable-systemd
-$ make
 ```
 
 ## Fetch and compile Anki Drive SDK
@@ -28,10 +16,10 @@ $ cd ~/anki
 $ git clone https://github.com/anki/drive-sdk.git
 $ cd drive-sdk
 $ mkdir -p build && cd build
-$ export BLUEZ_ROOT=~/anki/bluez-5.13
 $ cmake .. -DBUILD_EXAMPLES=ON
 $ make
-$ ./test/Test
+$ make test
+$ make install
 ```
 
 ## Bring up a Bluetooth adapter
@@ -44,22 +32,35 @@ $ ./test/Test
         Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
         Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
         Bus 002 Device 002: ID 0a12:0001 Cambridge Silicon Radio, Ltd Bluetooth Dongle (HCI mode)
-3.  Enable the adapter with hciconfig
+3.  Enable the adapter with hciconfig (included with drive-sdk)
 
-        $ sudo hciconfig hci0 up
+        $ sudo ~/anki/drive-sdk/build/dist/bin/hciconfig
+        hci0:	Type: BR/EDR  Bus: USB
+	        BD Address: 00:02:5B:03:52:F3  ACL MTU: 310:10  SCO MTU: 64:8
+	        DOWN 
+	        RX bytes:473 acl:0 sco:0 events:19 errors:0
+	        TX bytes:317 acl:0 sco:0 commands:18 errors:0
+
+        $ sudo ~/anki/drive-sdk/build/dist/bin/hciconfig hci0 up
+        $ sudo ~/anki/drive-sdk/build/dist/bin/hciconfig
+        hci0:	Type: BR/EDR  Bus: USB
+	        BD Address: 00:02:5B:03:52:F3  ACL MTU: 310:10  SCO MTU: 64:8
+	        UP RUNNING 
+	        RX bytes:940 acl:0 sco:0 events:37 errors:0
+	        TX bytes:634 acl:0 sco:0 commands:36 errors:0
 
 ## Test out the example apps
 Pull out Boson and Kourai from the Anki Drive Starter Kit and turn them on by pressing the little button on the bottom of each car.
 
 1.  Scan for them with the vehicle-scan example app
 
-        $ sudo ~/anki/drive-sdk/build/examples/vehicle-scan/vehicle-scan
+        $ sudo ~/anki/drive-sdk/build/dist/bin/vehicle-scan
         LE Scan ...
         DF:FA:7F:89:61:D2 Drive [v2120] (Boson 1e00)
         F0:9C:17:98:F8:E8 Drive [v2120] (Kourai 10b3)
 2.  Make Boson's tail light flash a pattern with the vehicle-tool example app
 
-        $ sudo ~/anki/drive-sdk/build/examples/vehicle-tool/vehicle-tool --adapter=hci0 --device=DF:FA:7F:89:61:D2
+        $ sudo ~/anki/drive-sdk/build/dist/bin/vehicle-tool --adapter=hci0 --device=DF:FA:7F:89:61:D2
         [DF:FA:7F:89:61:D2][LE]> connect
         Attempting to connect to DF:FA:7F:89:61:D2
         Connection successful
