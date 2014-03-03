@@ -12,7 +12,7 @@ $ sudo apt-get install cmake \
 
 ## Fetch and compile Anki Drive SDK
 ```bash
-$ cd ~/anki
+$ mkdir ~/anki && cd ~/anki
 $ git clone https://github.com/anki/drive-sdk.git
 $ cd drive-sdk
 $ mkdir -p build && cd build
