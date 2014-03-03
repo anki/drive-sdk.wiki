@@ -7,7 +7,7 @@ $ sudo apt-get install cmake \
                        git \
                        g++ \
                        libreadline-dev \
-                       libglib2.0-dev \
+                       libglib2.0-dev
 ```
 
 ## Fetch and compile Anki Drive SDK
