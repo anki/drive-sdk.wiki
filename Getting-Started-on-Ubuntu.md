@@ -72,8 +72,33 @@ Pull out Boson and Kourai from the Anki Drive Starter Kit and turn them on by pr
         [DF:FA:7F:89:61:D2][LE]> ping
         [read] PING_RESPONSE
         [DF:FA:7F:89:61:D2][LE]> sdk-mode 1
-3.  Flash the tail-lights (or pick another function - type help for the list of all functions) then disconnect and exit the vehicle sdk window.
+3.  Flash the tail-lights 
 
         [DF:FA:7F:89:61:D2][LE]> set-lights-pattern TAIL FLASH 1 6 10
+4.  Set the speed of the vehicle
+
+        [DF:FA:7F:89:61:D2][LE]> set-speed 1000 25000
+5.  For a list and description of all SDK functions, type 'help' 
+
+        [DF:FA:7F:89:61:D2][LE]> help
+        help                                           Show this help
+        exit                                           Exit interactive mode
+        quit                                           Exit interactive mode
+        connect         [address [address type]]       Connect to a remote device
+        disconnect                                     Disconnect from a remote device
+        mtu             <value>                        Exchange MTU for GATT/ATT
+        sdk-mode        [on]                           Set SDK Mode
+        ping                                           Send ping message to vehicle.
+        get-version                                    Request vehicle software version.
+        set-speed       <speed> <accel>                Set vehicle Speed (mm/sec) with acceleration (mm/sec^2)
+        change-lane     <horizontal speed> <relative offset> (right(+), left(-)) Change lanes at speed (mm/sec) in the specified direction (offset)
+        set-lights-pattern <channel> <effect> <start> <end> <cycles_per_min> Set lights pattern for vehicle LEDs.
+        set-engine-lights <red> <green> <blue> <effect> <cycles_per_min> Set the pattern for the engine lights.
+        vehicle-disconnect                             Request that the vehicle disconnect (often more reliable than disconnect)
+        send-data-req   <new value>                    Write data to vehicle (Request response)
+        send-data       <new value>                    Write data to vehicle (No response)
+        read-data                                      Read last message from vehicle
+6.  Disconnect and exit from the vehicle SDK
+
         [DF:FA:7F:89:61:D2][LE]> vehicle-disconnect
         [DF:FA:7F:89:61:D2][LE]> exit 
