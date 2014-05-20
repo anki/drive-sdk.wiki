@@ -58,7 +58,7 @@ Pull out Boson and Kourai from the Anki Drive Starter Kit and turn them on by pr
         LE Scan ...
         DF:FA:7F:89:61:D2 Drive [v2120] (Boson 1e00)
         F0:9C:17:98:F8:E8 Drive [v2120] (Kourai 10b3)
-2.  Make Boson's tail light flash a pattern with the vehicle-tool example app
+2.  Connect to a vehicle using the device address, check version, ping, and enable sdk mode
 
         $ sudo ~/anki/drive-sdk/build/dist/bin/vehicle-tool --adapter=hci0 --device=DF:FA:7F:89:61:D2
         [DF:FA:7F:89:61:D2][LE]> connect
@@ -71,6 +71,9 @@ Pull out Boson and Kourai from the Anki Drive Starter Kit and turn them on by pr
         [read] VERSION_RESPONSE: 0x2120
         [DF:FA:7F:89:61:D2][LE]> ping
         [read] PING_RESPONSE
+        [DF:FA:7F:89:61:D2][LE]> sdk-mode 1
+3.  Flash the tail-lights (or pick another function - type help for the list of all functions) then disconnect and exit the vehicle sdk window.
+
         [DF:FA:7F:89:61:D2][LE]> set-lights-pattern TAIL FLASH 1 6 10
         [DF:FA:7F:89:61:D2][LE]> vehicle-disconnect
         [DF:FA:7F:89:61:D2][LE]> exit 
