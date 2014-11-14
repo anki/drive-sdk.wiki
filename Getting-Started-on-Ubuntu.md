@@ -91,13 +91,14 @@ Pull out Boson and Kourai from the Anki Drive Starter Kit and turn them on by pr
         ping                                           Send ping message to vehicle.
         get-version                                    Request vehicle software version.
         set-speed       <speed> <accel>                Set vehicle Speed (mm/sec) with acceleration (mm/sec^2)
-        change-lane     <horizontal speed> <relative offset> (right(+), left(-)) Change lanes at speed (mm/sec) in the specified direction (offset)
+        change-lane     <horizontal speed> <horizontal accel> <relative offset> (right(+), left(-)) Change lanes at speed (mm/sec), accel (mm/sec^2) in the specified direction (offset)
         set-lights-pattern <channel> <effect> <start> <end> <cycles_per_min> Set lights pattern for vehicle LEDs.
         set-engine-lights <red> <green> <blue> <effect> <cycles_per_min> Set the pattern for the engine lights.
-        vehicle-disconnect                             Request that the vehicle disconnect (often more reliable than disconnect)
+        vehicle-disconnect                                Request that the vehicle disconnect (often more reliable than disconnect)
         send-data-req   <new value>                    Write data to vehicle (Request response)
         send-data       <new value>                    Write data to vehicle (No response)
         read-data                                      Read last message from vehicle
+
 6.  Disconnect and exit from the vehicle SDK
 
         [DF:FA:7F:89:61:D2][LE]> vehicle-disconnect
