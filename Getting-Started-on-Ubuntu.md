@@ -75,10 +75,13 @@ Pull out Boson and Kourai from the Anki Drive Starter Kit and turn them on by pr
 3.  Flash the tail-lights 
 
         [DF:FA:7F:89:61:D2][LE]> set-lights-pattern TAIL FLASH 1 6 10
-4.  Set the speed of the vehicle
+4.  Turn on SDK mode to enable driving commands
+
+        sdk-mode 1
+5.  Set the speed of the vehicle
 
         [DF:FA:7F:89:61:D2][LE]> set-speed 1000 25000
-5.  For a list and description of all SDK functions, type 'help' 
+6.  For a list and description of all SDK functions, type 'help' 
 
         [DF:FA:7F:89:61:D2][LE]> help
         help                                           Show this help
@@ -99,7 +102,7 @@ Pull out Boson and Kourai from the Anki Drive Starter Kit and turn them on by pr
         send-data       <new value>                    Write data to vehicle (No response)
         read-data                                      Read last message from vehicle
 
-6.  Disconnect and exit from the vehicle SDK
+7.  Disconnect and exit from the vehicle SDK
 
         [DF:FA:7F:89:61:D2][LE]> vehicle-disconnect
         [DF:FA:7F:89:61:D2][LE]> exit 
