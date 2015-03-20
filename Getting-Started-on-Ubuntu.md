@@ -56,8 +56,11 @@ Pull out Boson and Kourai from the Anki Drive Starter Kit and turn them on by pr
 
         $ sudo ~/anki/drive-sdk/build/dist/bin/vehicle-scan
         LE Scan ...
-        DF:FA:7F:89:61:D2 Drive [v2120] (Boson 1e00)
+        DF:FA:7F:89:61:D2 Drive [v2159] (Boson 1e00)
         F0:9C:17:98:F8:E8 Drive [v2120] (Kourai 10b3)
+
+        Note that version 2159 is required for compatibility with the current SDK.
+        If the version of your vehicle is less than 2159, please update the firmware using the iOS or Android Anki Drive apps.
 2.  Connect to a vehicle using the device address, check version, ping, and enable sdk mode
 
         $ sudo ~/anki/drive-sdk/build/dist/bin/vehicle-tool --adapter=hci0 --device=DF:FA:7F:89:61:D2
